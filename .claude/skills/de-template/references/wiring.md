@@ -37,9 +37,10 @@
 #### Сервис без событий (`events: none`)
 
 Решение — `events: none` во frontmatter `messaging.md` (`/stack-deep-dive`, после `auth § identity`): сервис ничего не
-публикует и не слушает, и только при `identity: external` — домены идентичности публикуют события, поэтому платформу
-событий снимает тот же коммит, что их prune (`/init-service`, этап 4): до него гейт держит её на месте
-(`TestEventsPaths`), после — проверяет, что её нет.
+публикует и не слушает. Домены идентичности шаблона (`user`, `verification`) публикуют события, поэтому платформу
+событий снимает этап 4 `/init-service` тем же коммитом, что полный prune (`identity: external`) или снятие
+`internal/domain/verification` вместе с `events.go` и `infra/outbox` домена `user` (`identity: own` без верификации и
+брокера): до него гейт держит её на месте (`TestEventsPaths`), после — проверяет, что её нет.
 - граф `cmd/api/main.go`: из `kitConfigs` — `natskit.NewConfig`, `outboxkit.NewConfig`, `outboxpg.NewConfig`; из
   модулей — `natskit.Module("")`, модуль событий `internal/platform/events` и проба `natskit.ProvideProbe("")`;
   `checkStopBudget` — без `natskit.Config` (бюджет — только HTTP);

@@ -86,6 +86,10 @@ description: Оркестратор онбординга форка go-backend-t
 
 Решение — `identity` в `docs/stack/auth.md`:
 - `own` — `auth`, `user`, `verification` остаются доменами проекта и растут по его артефактам, как свои;
+  если почтовая/SMS-верификация, сброс пароля и саморегистрация продукту не нужны — удали `internal/domain/verification`
+  и убери его строку из `.template/identity` (см. `/de-template`, A.3); если при этом в `docs/stack/messaging.md`
+  выбрано `events: none` (сервис без брокера), тем же коммитом сними `events.go` и `infra/outbox` у `user` и выполни
+  чек-лист «Сервис без событий» (`.claude/skills/de-template/references/wiring.md`);
 - `external` — prune по `references/prune.md`: пути `.template/identity` и подключение их в `cmd/`.
   Только после этапа 3 — без своих доменов сервису нечего регистрировать. С `events: none` в
   `docs/stack/messaging.md` тот же коммит снимает и платформу событий — чек-лист «Сервис без событий»

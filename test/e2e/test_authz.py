@@ -33,9 +33,9 @@ def test_get_by_id_self_or_admin(
     assert other_row is not None
     other_id = str(other_row["id"])
 
-    assert api.status("GET", f"/api/users/{me.id}") == 200      # свой → 200
-    assert api.status("GET", f"/api/users/{other_id}") == 403   # чужой → 403
-    assert admin.status("GET", f"/api/users/{me.id}") == 200     # admin любой
+    assert api.status("GET", f"/api/users/{me.id}") == 200  # свой → 200
+    assert api.status("GET", f"/api/users/{other_id}") == 403  # чужой → 403
+    assert admin.status("GET", f"/api/users/{me.id}") == 200  # admin любой
     assert admin.status("GET", f"/api/users/{other_id}") == 200
 
 

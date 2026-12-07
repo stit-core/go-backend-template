@@ -27,9 +27,7 @@ def table_for(subject: str) -> str:
     return f"outbox_{domain}"
 
 
-def find(
-    pg: Pg, subject: str, *, predicate: Predicate | None = None
-) -> list[dict[str, Any]]:
+def find(pg: Pg, subject: str, *, predicate: Predicate | None = None) -> list[dict[str, Any]]:
     rows = pg.rows(
         "SELECT id, subject, payload, created_at, published_at "
         f"FROM {table_for(subject)} WHERE subject = %s ORDER BY created_at",

@@ -30,9 +30,7 @@ DEFAULT_URL = os.environ.get("E2E_NATS_URL", "nats://127.0.0.1:4222")
 
 
 class NatsCollector:
-    def __init__(
-        self, subjects: list[str], url: str = DEFAULT_URL
-    ) -> None:
+    def __init__(self, subjects: list[str], url: str = DEFAULT_URL) -> None:
         self._subjects = subjects
         self._url = url
         self._msgs: deque[tuple[str, dict[str, Any]]] = deque()
@@ -78,9 +76,7 @@ class NatsCollector:
                 await self._nc.drain()
 
         with contextlib.suppress(Exception):
-            asyncio.run_coroutine_threadsafe(_close(), self._loop).result(
-                timeout=5
-            )
+            asyncio.run_coroutine_threadsafe(_close(), self._loop).result(timeout=5)
         self._loop.call_soon_threadsafe(self._loop.stop)
         self._thread.join(timeout=5)
 
@@ -99,6 +95,4 @@ class NatsCollector:
                     if s == subject and (predicate is None or predicate(p)):
                         return p
             time.sleep(interval)
-        raise AssertionError(
-            f"nats: нет сообщения subject={subject} за {timeout}s"
-        )
+        raise AssertionError(f"nats: нет сообщения subject={subject} за {timeout}s")

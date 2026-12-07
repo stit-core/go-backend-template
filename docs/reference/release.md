@@ -38,7 +38,7 @@ semver-тег, и он — запрошенный) → `docker buildx --push --s
 fail-fast. Lightweight / `:latest` / `:edge` / тег не на HEAD отвергаются by design.
 
 Приватные модули `go.mod` (golibinfra) сборка образа берёт по SSH ключом ssh-agent оператора — тем
-же путём, что `go` на его машине (README § Как начать): `docker buildx build --ssh default`, в
+же путём, что `go` на его машине (`README.md` § Быстрый старт и форк): `docker buildx build --ssh default`, в
 `Dockerfile` и `Dockerfile.migrate` — `RUN --mount=type=ssh` у `go mod download`. Сокет агента виден
 только этому шагу: ни в слои образа, ни в его историю ключ не попадает. Ключ с доступом к git-хосту
 модулей — в агенте (`ssh-add`): `release-preflight env` читает им каждый приватный модуль `go.mod` —

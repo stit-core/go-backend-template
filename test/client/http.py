@@ -26,26 +26,20 @@ from client.models import (
 
 
 class UnexpectedStatus(AssertionError):
-    def __init__(
-        self, method: str, path: str, expected: int, got: int, body: str
-    ) -> None:
-        super().__init__(
-            f"{method} {path}: expected {expected}, got {got}; body: {body[:500]}"
-        )
+    def __init__(self, method: str, path: str, expected: int, got: int, body: str) -> None:
+        super().__init__(f"{method} {path}: expected {expected}, got {got}; body: {body[:500]}")
         self.expected = expected
         self.got = got
 
 
-# Адрес «страницы SPA» стека (HTTP_CORS_ORIGINS в test/stack/compose.yml): как браузер, клиент шлёт его
+# Адрес «страницы SPA» стека (HTTP_CORS_ORIGINS в test/stack/compose.yml): клиент шлёт его
 # в Origin — без него изменяющий запрос с cookie сессии сервис отвергает (403 ORIGIN_NOT_ALLOWED).
 E2E_ORIGIN = "http://e2e.localhost"
 
 
 class Api:
     def __init__(self, base_url: str, *, timeout: float = 10.0) -> None:
-        self._c = httpx.Client(
-            base_url=base_url, timeout=timeout, headers={"Origin": E2E_ORIGIN}
-        )
+        self._c = httpx.Client(base_url=base_url, timeout=timeout, headers={"Origin": E2E_ORIGIN})
 
     def __enter__(self) -> Api:
         return self
@@ -95,9 +89,7 @@ class Api:
     # --- typed ops (контракт = delivery/http Go-структуры) ---
 
     def register(self, req: RegisterRequest) -> UserView:
-        r = self.expect(
-            "POST", "/api/auth/register", expected=201, json=req.model_dump()
-        )
+        r = self.expect("POST", "/api/auth/register", expected=201, json=req.model_dump())
         return UserRegisterResponse.model_validate_json(r.content).data
 
     def login(self, req: LoginRequest) -> AuthUserView:

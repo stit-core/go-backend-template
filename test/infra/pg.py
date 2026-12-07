@@ -15,9 +15,7 @@ from typing import Any
 import psycopg
 from psycopg.rows import dict_row
 
-DEFAULT_DSN = os.environ.get(
-    "E2E_PG_DSN", "postgresql://postgres:postgres@127.0.0.1:5432/app"
-)
+DEFAULT_DSN = os.environ.get("E2E_PG_DSN", "postgresql://postgres:postgres@127.0.0.1:5432/app")
 
 
 class Pg:
@@ -42,9 +40,7 @@ class Pg:
 
     # --- low-level ---
 
-    def rows(
-        self, sql: str, params: Sequence[Any] = ()
-    ) -> list[dict[str, Any]]:
+    def rows(self, sql: str, params: Sequence[Any] = ()) -> list[dict[str, Any]]:
         with self._conn.cursor() as cur:
             cur.execute(sql, params)
             return cur.fetchall()
@@ -61,9 +57,7 @@ class Pg:
     # --- domain helpers (schema-coupled, осознанно при «максимуме») ---
 
     def users_row(self, email: str) -> dict[str, Any] | None:
-        return self.row(
-            "SELECT * FROM users WHERE LOWER(email) = LOWER(%s)", [email]
-        )
+        return self.row("SELECT * FROM users WHERE LOWER(email) = LOWER(%s)", [email])
 
     def sessions_for(self, user_id: str) -> list[dict[str, Any]]:
         """Сессии refresh пользователя: revoked_at, число токенов цепочки и живых (непогашенных)."""
@@ -77,13 +71,10 @@ class Pg:
         )
 
     def bruteforce_for(self, subject: str) -> list[dict[str, Any]]:
-        return self.rows(
-            "SELECT * FROM bruteforce_attempts WHERE subject = %s", [subject]
-        )
+        return self.rows("SELECT * FROM bruteforce_attempts WHERE subject = %s", [subject])
 
     def email_verifications_for(self, user_id: str) -> list[dict[str, Any]]:
         return self.rows(
-            "SELECT * FROM email_verifications WHERE user_id = %s "
-            "ORDER BY created_at",
+            "SELECT * FROM email_verifications WHERE user_id = %s ORDER BY created_at",
             [user_id],
         )

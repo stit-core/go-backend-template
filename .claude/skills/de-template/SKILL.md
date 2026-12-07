@@ -75,8 +75,8 @@ make fmt
 
 ### A.2 README и CONTRIBUTING
 
-Из `docs/stack/service.md` (имя, назначение, бинари): шапка `README.md` — проектная, раздел «Как начать»
-шаблона (форк → `/init-service`) — вон; заголовок `CONTRIBUTING.md` — имя проекта; `SECURITY.md` — политика
+Из `docs/stack/service.md` (имя, назначение, бинари): шапка `README.md` — проектная, раздел «Быстрый старт и форк»
+шаблона (форк → `/init-service`) — в проектный быстрый старт; заголовок `CONTRIBUTING.md` — имя проекта; `SECURITY.md` — политика
 и адрес для отчётов об уязвимостях проекта, а не шаблона (скоуп с путями своих доменов — этапом 3 `/init-service`,
 когда они есть: путь, которого ещё нет, `TestProseReferencesExist` не пускает). Пути strategy в README — от соседнего
 репо, `../strategy/docs/projects/…`: путь в коде прозы гейт читает как путь этого репо. Убери «шаблон»/«template»/«форкни». Детали release/ecosystem/architecture остаются ссылками на
@@ -93,6 +93,18 @@ make fmt
 строки остаются: стримы `user` и `verification` в `NATS_JS_STREAM_NAMES` (без них старт падает: «no
 stream covers subjects: user.>»), `SESSION_*`, `BRUTEFORCE_SUBJECT_*`. Снимает их шаг «Окружение»
 `.claude/skills/init-service/references/prune.md`.
+
+При `identity: own` без почтовой/SMS-верификации и сброса пароля (и/или без саморегистрации, когда учётные
+записи заводит `seed-admin` или админ) на этапе 4 `/init-service` удаляется только `internal/domain/verification`
+(вместе с его подключением в `cmd/api`, `verifoutbox` в `cmd/migrate/sources`, `PASSWORD_RESET_MAIL_PAUSE` в
+`config` и `.env.example`, `verification` из `NATS_JS_STREAM_NAMES`, блоками в `sqlc.yaml`, `.mockery.yml` и
+`scripts/tools/mutants.txt`; без саморегистрации — и операция `POST /api/auth/register`), а строка
+`internal/domain/verification` убирается из `.template/identity`. Если такому проекту не нужен и брокер NATS
+(`events: none` в `docs/stack/messaging.md`), тем же коммитом убираются `events.go` и `infra/outbox` у
+`internal/domain/user` (`useroutbox` в `cmd/migrate/sources`) и снимается платформа событий по чек-листу
+«Сервис без событий» (`references/wiring.md`). Править `.claude/rules/*.md` и прозу шаблона не нужно: по снятой
+строке `.template/identity` (и `events: none`) гейт (`TestProseReferencesExist`, `TestRulesAndSkillsLoad`) знает,
+что слой убран по решению форка, и не требует подписчиков под `delivery/nats/**` до появления своего подписчика.
 
 ### A.4 Планы и handoff
 

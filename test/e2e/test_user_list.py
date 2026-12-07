@@ -19,9 +19,7 @@ def test_list_shape_and_pagination(
     assert body["total"] >= 2
 
     # status-фильтр: active не пуст, все строки active
-    active = admin.expect(
-        "GET", "/api/users?status=active&size=100", expected=200
-    ).json()
+    active = admin.expect("GET", "/api/users?status=active&size=100", expected=200).json()
     assert active["data"]
     assert all(u["status"] == "active" for u in active["data"])
 

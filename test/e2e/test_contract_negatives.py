@@ -12,7 +12,8 @@ def test_register_validation_rejected(api: Api) -> None:
     # huma валидирует request-схему до домена → 4xx (422 у huma v2;
     # допускаем 400 на случай иной конфигурации error-статуса).
     assert api.status(
-        "POST", "/api/auth/register",
+        "POST",
+        "/api/auth/register",
         json={"email": "not-an-email", "password": "short", "name": ""},
     ) in (400, 422)
 

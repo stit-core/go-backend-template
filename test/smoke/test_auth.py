@@ -20,9 +20,7 @@ def _open(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 @pytest.mark.smoke
-def test_auth_cookie_flow(
-    api: Api, user: RegisteredUser, stack: str, pg: Pg
-) -> None:
+def test_auth_cookie_flow(api: Api, user: RegisteredUser, stack: str, pg: Pg) -> None:
     urow = pg.users_row(user.email)
     assert urow is not None
     uid = urow["id"]
@@ -66,9 +64,7 @@ def test_auth_cookie_flow(
 
 
 @pytest.mark.smoke
-def test_bruteforce_counter_persisted(
-    api: Api, user: RegisteredUser, pg: Pg
-) -> None:
+def test_bruteforce_counter_persisted(api: Api, user: RegisteredUser, pg: Pg) -> None:
     assert pg.bruteforce_for(user.email) == []
     assert (
         api.status(
@@ -126,9 +122,7 @@ def test_bruteforce_lock(
 
 
 @pytest.mark.smoke
-def test_change_password(
-    api: Api, user: RegisteredUser, stack: str
-) -> None:
+def test_change_password(api: Api, user: RegisteredUser, stack: str) -> None:
     login(api, user.email, user.password)
     new_password = "new-pass-123456"
 
